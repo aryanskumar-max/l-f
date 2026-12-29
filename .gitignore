@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+lf-frontend/node_modules/
+lf-backend/node_modules/
+
+# Next.js build output
+.next/
+lf-frontend/.next/
+out/
+lf-frontend/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables and secrets (NEVER commit these)
+.env
+.env.local
+.env.*.local
+lf-backend/.env
+lf-frontend/.env
+lf-frontend/.env.local
+lf-frontend/.env.*.local
+
+# Netlify
+.netlify/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
