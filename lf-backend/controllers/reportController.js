@@ -91,7 +91,6 @@ exports.getReports = async (req, res) => {
 
     const parsedLimit = Number.parseInt(req.query.limit, 10);
     const limit = Number.isFinite(parsedLimit) ? Math.min(Math.max(parsedLimit, 1), 50) : 50;
-    values.push(limit);
 
     const [reports] = await db.execute(
       `SELECT id, report_type, item_name, category, description, location,
@@ -99,7 +98,7 @@ exports.getReports = async (req, res) => {
        FROM reports
        WHERE ${conditions.join(" AND ")}
        ORDER BY created_at DESC
-       LIMIT ?`,
+       LIMIT ${limit}`,
       values
     );
 
